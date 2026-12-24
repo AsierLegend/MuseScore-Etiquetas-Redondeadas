@@ -1,0 +1,192 @@
+# ![MuseScore Studio](share/icons/musescore_logo_full.png)
+
+Music notation and composition software
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+[![Coverage](https://s3.us-east-1.amazonaws.com/extensions.musescore.org/test/code_coverage/coverage_badge.svg?)](https://github.com/musescore/MuseScore/actions/workflows/check_unit_tests.yml)
+
+MuseScore Studio is an open source and free music notation software. For support, contribution, and bug reports visit MuseScore.org. Fork and make pull requests!
+
+---
+
+# 🎵 Etiquetas redondeadas (Solfeo fijo y Notación inglesa)
+
+Fork basado en **MuseScore Studio 4.7.2** y en el fork original de **[JohannJEG/MuseScore](https://github.com/JohannJEG/MuseScore)** (tag `v4.7.2-solfege-rsquare-test1`, commit `9a216d4135678ada77d17d7d264480fb7e88b1a8`).  
+Mantiene íntegra la licencia original **GNU GPL v3.0** (`LICENSE.txt`).
+
+## Mejoras añadidas en este repositorio
+
+- **Tipografía integrada**: `Poppins Bold` embebida directamente (`fonts/solfege_candidates/Poppins-Bold.ttf`).
+- **Métricas uniformes y anchura adaptativa**: mismo tamaño de fuente y centrado óptico vertical en todas las sílabas (`do`, `re`, `mi`, `fa`, `sol`, `la`, `si`) y letras (`A`, `B`, `C`, `D`, `E`, `F`, `G`), con la caja adaptándose al ancho real de cada texto y altura exacta de `1.00 sp` para que las terceras apiladas queden a ras sin huecos.
+- **Blancas y negras coherentes**: las notas negras se dibujan solo rellenas y las blancas/redondas con trazo interior para compartir exactamente las mismas dimensiones exteriores.
+- **Alteraciones, plicas y acordes corregidos**:
+  - Separación exacta de sostenidos, bemoles y becuadros en `AccidentalsLayout`.
+  - Alineación de notas en acordes y segundas ancladas correctamente a la plica (`ChordLayout` / `StemLayout`).
+  - Líneas adicionales simétricas y de longitud uniforme a lo largo de toda la pila de un acorde.
+- **Notación inglesa (`A, B, C, D, E, F, G`)**: nuevo esquema nativo `HEAD_PITCHNAME_ROUNDED_SQUARE` (`pitchname-rounded-square`) que comparte exactamente la misma geometría que el solfeo fijo.
+- **Compatibilidad conservada**: el identificador XML `"solfege-fixed-full-rounded-square"` y el enum `HEAD_SOLFEGE_FIXED_FULL_ROUNDED_SQUARE` se mantienen intactos.
+
+## Uso rápido
+
+Desde el menú superior:
+
+**Herramientas → Etiquetas redondeadas** (aplica a toda la partitura en un solo paso, con Undo/Redo):
+- **Solfeo fijo (do, re, mi, fa, sol, la, si)**
+- **Notación inglesa (A, B, C, D, E, F, G)**
+- **Cabezas de nota normales**
+
+También disponible por pentagrama en **Propiedades del pentagrama/parte → Propiedades avanzadas de estilo… → Esquema de cabeza de nota**.
+
+> **Nota / Aviso:** Compilación experimental no oficial basada en código abierto de MuseScore Studio (GPL v3.0).
+
+---
+
+# 🛠️ Solfeo Fijo (Cuadrado Semiredondeado) / Fixed Do Solfege (Rounded Square)
+
+![Demo](solfege-rsquare-demo.gif)
+
+## Español
+
+Fork experimental de MuseScore Studio 4.7.2.
+
+Añade una nueva variante de solfeo fijo con:
+
+- Cabezas de nota cuadradas semi redondeadas
+- Nombres completos de las notas dentro de las figuras
+  (por ejemplo: “Sol” en vez de “So”)
+
+Diseñado para pruebas de lectura musical y entornos educativos.
+
+### 🚀 Descargas
+
+- **Windows:** Descarga el `.zip`, extráelo y ejecuta la aplicación.
+- **Linux:** Descarga el `.AppImage`, dale permisos (`chmod +x`) y ejecútalo.
+
+### 📖 Uso
+
+1. Selecciona las notas.
+2. Abre **Propiedades → Notación → Nota**.
+3. En **Cabeza → Mostrar más → Tipo cabeza de nota**, selecciona:
+   - **Solfeo fijo do (Sílabas completas, cuadrado redondeado)**
+
+### ⚠️ Aviso
+
+- Compilación experimental no oficial.
+- Windows puede mostrar una advertencia SmartScreen porque el ejecutable no está firmado.
+- Haz respaldos antes de usar builds experimentales.
+
+---
+
+## English
+
+Experimental fork of MuseScore Studio 4.7.2.
+
+Adds a new fixed-do solfege variant featuring:
+
+- Rounded-square noteheads
+- Full note names inside noteheads
+  (for example: “Sol” instead of “So”)
+
+Designed for music-reading experiments and educational environments.
+
+### 🚀 Downloads
+
+- **Windows:** Download the `.zip`, extract it, and run the application.
+- **Linux:** Download the `.AppImage`, make it executable (`chmod +x`) and run it.
+
+### 📖 Usage
+
+1. Select the notes.
+2. Open **Properties → Notation → Note**.
+3. Under **Head → Show more → Notehead type**, select:
+   - **Solfège fixed do (Full syllables, rounded square)**
+
+### ⚠️ Notice
+
+- Unofficial experimental build.
+- Windows may show a SmartScreen warning because the executable is unsigned.
+- Back up important scores before testing experimental builds.
+
+---
+
+## Features
+
+- WYSIWYG design, notes are entered on a "virtual notepaper"
+- TrueType font(s) for printing & display allows for high quality scaling to all sizes
+- Easy & fast note entry
+- Many editing functions
+- MusicXML import/export
+- MIDI (SMF) import/export
+- MEI import/export
+- MuseData import
+- MIDI input for note entry
+- Integrated sequencer and software synthesizer to play the score
+- Print or create PDF files
+
+## More info
+
+- [MuseScore Homepage](https://musescore.org)
+- [MuseScore Git workflow instructions](https://musescore.org/en/developers-handbook/git-workflow)
+- [How to compile MuseScore?](https://github.com/musescore/MuseScore/wiki/Set-up-developer-environment)
+
+## License
+
+MuseScore Studio is licensed under GPL version 3.0. See [license file](https://github.com/musescore/MuseScore/blob/master/LICENSE.txt) in the same directory.
+
+## Packages
+
+See [Code Structure on Wiki](https://github.com/musescore/MuseScore/wiki/CodeStructure)
+
+## Building
+
+**Read the [Compilation section](https://github.com/musescore/MuseScore/wiki/Set-up-developer-environment) of the [MuseScore Wiki](https://github.com/musescore/MuseScore/wiki) for a complete build walkthrough and a list of dependencies.**
+
+### Getting sources
+
+If using git to download repo of entire code history, type:
+
+    git clone https://github.com/musescore/MuseScore.git
+    cd MuseScore
+
+Otherwise, you can just download the latest source release tarball from the [Releases page](https://github.com/musescore/MuseScore/releases), and then from your download directory type:
+
+    tar xzf MuseScore-x.x.x.tar.gz
+    cd MuseScore-x.x.x
+
+### Release Build
+
+To compile MuseScore Studio for release, type:
+
+    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release
+
+If something goes wrong, append the word "clean" to the above command to delete the build subdirectory:
+
+    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release clean
+
+Then try running the first command again.
+
+### Running
+
+To start MuseScore Studio, type:
+
+    cmake -P build.cmake -DCMAKE_BUILD_TYPE=Release run
+
+Or run the compiled executable directly.
+
+### Debug Build
+
+A debug version can be built and run by replacing `-DCMAKE_BUILD_TYPE=Release`
+with `-DCMAKE_BUILD_TYPE=Debug` in the above commands.
+
+If you omit the `-DCMAKE_BUILD_TYPE` option entirely then `RelWithDebInfo` is
+used by default, as it provides a useful compromise between Release and Debug.
+
+### Testing
+
+See the [Unit tests section](https://github.com/musescore/MuseScore/wiki/Unit-tests) of the [MuseScore Wiki](https://github.com/musescore/MuseScore/wiki) for instructions on how to run the test suite.
+
+### Code Formatting
+
+Run `./hooks/install.sh` to install a pre-commit hook that will format your staged files. Requires that you install `uncrustify`.
+
+If you have problems, please report them. To uninstall, run `./hooks/uninstall.sh`.
