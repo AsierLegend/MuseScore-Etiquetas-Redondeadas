@@ -12,7 +12,8 @@ MuseScore Studio is an open source and free music notation software. For support
 # 🎵 Etiquetas redondeadas (Solfeo fijo y Notación inglesa)
 
 Fork basado en **MuseScore Studio 4.7.2** y en el fork original de **[JohannJEG/MuseScore](https://github.com/JohannJEG/MuseScore)** (tag `v4.7.2-solfege-rsquare-test1`, commit `9a216d4135678ada77d17d7d264480fb7e88b1a8`).  
-Mantiene íntegra la licencia original **GNU GPL v3.0** (`LICENSE.txt`).
+El estilo visual de las etiquetas (fondo sólido/contorno redondeado, tipografía geométrica en negrita y sílabas completas muy legibles dentro de cada cabeza de nota) está **inspirado en la estética utilizada en los cursos online de piano de [Musihacks](https://www.musihacks.com/aprende-a-tocar-el-piano)** de **Jaime Altozano**.  
+*(Proyecto independiente de código abierto sin afiliación oficial con Musihacks ni con MuseScore; mantiene íntegra la licencia original **GNU GPL v3.0**, `LICENSE.txt`.)*
 
 ## Mejoras añadidas en este repositorio
 
