@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="fonts/solfege_candidates/Poppins-Bold.ttf">../../../../fonts/solfege_candidates/Poppins-Bold.ttf</file>
+    </qresource>
+</RCC>
