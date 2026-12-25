@@ -542,6 +542,18 @@ const UiActionList NotationUiActions::s_actions = {
              TranslatableString("action", "Cabezas de nota normales"),
              TranslatableString("action", "Restablecer cabezas de nota normales en toda la partitura")
              ),
+    UiAction("predict-chords",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Predecir acordes"),
+             TranslatableString("action", "Predecir e insertar acordes sobre el pentagrama superior")
+             ),
+    UiAction("clear-chords",
+             mu::context::UiCtxProjectOpened,
+             mu::context::CTX_NOTATION_OPENED,
+             TranslatableString("action", "Borrar acordes"),
+             TranslatableString("action", "Eliminar los símbolos de acorde del pentagrama superior")
+             ),
     UiAction("parts",
              mu::context::UiCtxProjectOpened,
              mu::context::CTX_NOTATION_OPENED,

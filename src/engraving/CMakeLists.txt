@@ -436,3 +436,9 @@ endif()
 if (MSVC_IDE)
     target_sources(engraving PRIVATE engraving.natvis)
 endif()
+
+target_sources(engraving PRIVATE
+    editing/chordpredictor.cpp
+    editing/chordpredictor.h
+)
+set_source_files_properties(editing/chordpredictor.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)

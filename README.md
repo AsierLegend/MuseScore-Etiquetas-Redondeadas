@@ -29,14 +29,28 @@ El estilo visual de las etiquetas (fondo sólido/contorno redondeado, tipografí
 - **Notación inglesa (`A, B, C, D, E, F, G`)**: nuevo esquema nativo `HEAD_PITCHNAME_ROUNDED_SQUARE` (`pitchname-rounded-square`) que comparte exactamente la misma geometría que el solfeo fijo.
 - **Compatibilidad conservada**: el identificador XML `"solfege-fixed-full-rounded-square"` y el enum `HEAD_SOLFEGE_FIXED_FULL_ROUNDED_SQUARE` se mantienen intactos.
 
+## Acordes automáticos *(nuevo en beta.2)*
+
+![Demo Acordes automáticos](acordes-automaticos-demo.gif)
+
+Predictor armónico nativo (`ChordPredictor`) que inserta símbolos de acorde `Harmony` encima del pentagrama superior (`staff 0`), con:
+- **Análisis por compás completo y por mitades**: detecta cuando un compás entero es un único acorde arpegiado (evitando falsos cambios como `Mim → Do` en un `Do/Mi` arpegiado) y solo divide el compás cuando hay un cambio armónico real.
+- **Filtro de octavas y pasajes sin armonía**: exige al menos 3 clases de altura distintas para evitar inventar acordes (`sus2`, etc.) sobre octavas ascendentes o descendentes.
+- **Tipografía y nomenclatura coherentes**: usa **`Poppins Bold`** con glifos tipográficos `♯` / `♭` y detecta automáticamente si están activas las etiquetas de **Solfeo** (`Si♭7/Fa`) o **Notación inglesa** (`B♭7/F`), respetando siempre la armadura.
+- **Alineación exacta y silenciosa**: se ancla al `tick` real de inicio del acorde (alineación izquierda) y desactiva la reproducción automática de piano (`Pid::PLAY = false`) para respetar el instrumento de la partitura.
+- **Soporte de inversiones y ritmos *oom-pah***: muestra `/Bajo` cuando el bajo en tiempo fuerte es 3ª, 5ª o 7ª, arrastra suavemente el bajo del tiempo 1 en tiempos débiles y limpia duplicados con un solo paso de Undo/Redo (`Ctrl+Z`).
+
 ## Uso rápido
 
 Desde el menú superior:
 
-**Herramientas → Etiquetas redondeadas** (aplica a toda la partitura en un solo paso, con Undo/Redo):
-- **Solfeo fijo (do, re, mi, fa, sol, la, si)**
-- **Notación inglesa (A, B, C, D, E, F, G)**
-- **Cabezas de nota normales**
+- **Herramientas → Etiquetas redondeadas** (toda la partitura en un solo paso, con Undo/Redo):
+  - **Solfeo fijo (do, re, mi, fa, sol, la, si)**
+  - **Notación inglesa (A, B, C, D, E, F, G)**
+  - **Cabezas de nota normales**
+- **Herramientas → Acordes automáticos** (selección o toda la partitura, con Undo/Redo):
+  - **Predecir acordes**
+  - **Borrar acordes**
 
 También disponible por pentagrama en **Propiedades del pentagrama/parte → Propiedades avanzadas de estilo… → Esquema de cabeza de nota**.
 

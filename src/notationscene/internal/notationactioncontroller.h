@@ -148,6 +148,8 @@ private:
     void togglePitchnameRoundedLabels();
     void resetNoteHeadSchemeNormal();
     void toggleScoreRoundedLabelScheme(mu::engraving::NoteHeadScheme scheme, const muse::TranslatableString& undoName);
+    void predictChords();
+    void clearChords();
 
     void resetState();
     void resetStretch();

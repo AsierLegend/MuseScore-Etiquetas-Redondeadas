@@ -28,6 +28,7 @@
 #include "engraving/dom/staff.h"
 #include "engraving/dom/text.h"
 #include "engraving/dom/sig.h"
+#include "engraving/editing/chordpredictor.h"
 #include "engraving/editing/editstaff.h"
 #include "notation/notationtypes.h"
 
@@ -400,6 +401,8 @@ void NotationActionController::init()
     registerAction("toggle-solfege-rounded-labels", &Controller::toggleSolfegeRoundedLabels);
     registerAction("toggle-pitchname-rounded-labels", &Controller::togglePitchnameRoundedLabels);
     registerAction("reset-notehead-scheme-normal", &Controller::resetNoteHeadSchemeNormal);
+    registerAction("predict-chords", &Controller::predictChords);
+    registerAction("clear-chords", &Controller::clearChords);
 
     registerAction("copy-lyrics-to-clipboard", &Interaction::copyLyrics);
     registerAction("acciaccatura", &Interaction::addGraceNotesToSelectedNotes, GraceNoteType::ACCIACCATURA);
@@ -1793,6 +1796,48 @@ void NotationActionController::resetNoteHeadSchemeNormal()
     toggleScoreRoundedLabelScheme(
         mu::engraving::NoteHeadScheme::HEAD_NORMAL,
         TranslatableString("undoableAction", "Cabezas de nota normales — toda la partitura"));
+}
+
+void NotationActionController::predictChords()
+{
+    TRACEFUNC;
+    mu::engraving::Score* score = currentNotationElements() ? currentNotationElements()->msScore() : nullptr;
+    auto undoStack = currentNotationUndoStack();
+    if (!score || !undoStack) {
+        return;
+    }
+
+    mu::engraving::Fraction startTick(-1, 1);
+    mu::engraving::Fraction endTick(-1, 1);
+    if (score->selection().isRange()) {
+        startTick = score->selection().tickStart();
+        endTick = score->selection().tickEnd();
+    }
+
+    undoStack->prepareChanges(TranslatableString("undoableAction", "Predecir acordes"));
+    mu::engraving::ChordPredictor::predictChords(score, startTick, endTick);
+    undoStack->commitChanges();
+}
+
+void NotationActionController::clearChords()
+{
+    TRACEFUNC;
+    mu::engraving::Score* score = currentNotationElements() ? currentNotationElements()->msScore() : nullptr;
+    auto undoStack = currentNotationUndoStack();
+    if (!score || !undoStack) {
+        return;
+    }
+
+    mu::engraving::Fraction startTick(-1, 1);
+    mu::engraving::Fraction endTick(-1, 1);
+    if (score->selection().isRange()) {
+        startTick = score->selection().tickStart();
+        endTick = score->selection().tickEnd();
+    }
+
+    undoStack->prepareChanges(TranslatableString("undoableAction", "Borrar acordes"));
+    mu::engraving::ChordPredictor::clearChords(score, startTick, endTick);
+    undoStack->commitChanges();
 }
 
 void NotationActionController::addStretch(qreal value)

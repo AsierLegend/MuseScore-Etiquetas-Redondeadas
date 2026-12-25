@@ -429,6 +429,12 @@ MenuItem* AppMenuModel::makeToolsMenu()
                      makeMenuItem("reset-notehead-scheme-normal"),
                  },
                  "menu-rounded-labels"),
+        makeMenu(TranslatableString("appshell/menu/tools", "Acordes automáticos"),
+                 MenuItemList {
+                     makeMenuItem("predict-chords"),
+                     makeMenuItem("clear-chords"),
+                 },
+                 "menu-auto-chords"),
     };
 
     return makeMenu(TranslatableString("appshell/menu/tools", "&Tools"), toolsItems, "menu-tools");
