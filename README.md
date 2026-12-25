@@ -9,11 +9,11 @@ MuseScore Studio is an open source and free music notation software. For support
 
 ---
 
-# 🎵 Etiquetas redondeadas (Solfeo fijo y Notación inglesa)
+# 🎵 MuseScoreRE — Etiquetas redondeadas, Acordes automáticos y Piano Roll
 
 ![Demo](etiquetas-redondeadas-demo.gif)
 
-Fork basado en **MuseScore Studio 4.7.2** y en el fork original de **[JohannJEG/MuseScore](https://github.com/JohannJEG/MuseScore)** (tag `v4.7.2-solfege-rsquare-test1`, commit `9a216d4135678ada77d17d7d264480fb7e88b1a8`).  
+**MuseScoreRE** es un fork experimental basado en **MuseScore Studio 4.7.2** y en el fork original de **[JohannJEG/MuseScore](https://github.com/JohannJEG/MuseScore)** (tag `v4.7.2-solfege-rsquare-test1`, commit `9a216d4135678ada77d17d7d264480fb7e88b1a8`).  
 El estilo visual de las etiquetas (fondo sólido/contorno redondeado, tipografía geométrica en negrita y sílabas completas muy legibles dentro de cada cabeza de nota) está **inspirado en la estética utilizada en los cursos online de piano de [Musihacks](https://www.musihacks.com/aprende-a-tocar-el-piano)** de **Jaime Altozano**.  
 *(Proyecto independiente de código abierto sin afiliación oficial con Musihacks ni con MuseScore; mantiene íntegra la licencia original **GNU GPL v3.0**, `LICENSE.txt`.)*
 
@@ -40,10 +40,22 @@ Predictor armónico nativo (`ChordPredictor`) que inserta símbolos de acorde `H
 - **Alineación exacta y silenciosa**: se ancla al `tick` real de inicio del acorde (alineación izquierda) y desactiva la reproducción automática de piano (`Pid::PLAY = false`) para respetar el instrumento de la partitura.
 - **Soporte de inversiones y ritmos *oom-pah***: muestra `/Bajo` cuando el bajo en tiempo fuerte es 3ª, 5ª o 7ª, arrastra suavemente el bajo del tiempo 1 en tiempos débiles y limpia duplicados con un solo paso de Undo/Redo (`Ctrl+Z`).
 
+## Piano Roll en cascada *(nuevo en beta.3)*
+
+![Demo Piano Roll](piano-roll-demo.gif)
+
+Panel nativo acoplable (`Ver → Piano Roll (cascada)`) renderizado en C++ (`QuickPaintedView` a ~60 FPS) e integrado con el tema claro y oscuro de MuseScore 4:
+- **Sincronización real con la partitura**: usa `score->repeatList()` para soportar repeticiones, cambios de tempo, ligaduras de prolongación fusionadas en una sola barra continua y notas de adorno (*grace notes*).
+- **Seguimiento en reproducción y en pausa**: las teclas del teclado inferior se iluminan tanto al reproducir como al seleccionar notas manualmente; además, hacer clic o arrastrar en la cascada salta al instante exacto de la partitura.
+- **Separación de manos y controles compactos**: botones **`Izq.`** / **`Der.`** (con colores diferenciados), selector de etiquetas (**`Ocultar`** por defecto, **`Auto`**, **`Solfeo`**, **`Inglés`**) con símbolos tipográficos **`♯` / `♭`** (`Poppins Bold` + `Leland Text`), rango **`Auto`** / **`88 teclas`** y deslizador de **`Anticipación`** (`1.0–5.0 s`).
+- **Zoom y desplazamiento horizontal**: rueda del ratón (`Ctrl` + rueda o rueda directa) para hacer zoom (`0.6x–2.5x`) anclado al cursor, `Shift` + rueda / scroll lateral / arrastrar el teclado para desplazarse horizontalmente, y botón `%` para restablecer la vista.
+- **Acoplamiento flexible y barra adaptativa**: acoplable debajo o encima de la partitura (respetando la barra lateral de `Palettes / Layout / Properties`), en lateral o como ventana flotante independiente; la barra superior usa `Flow` para no desbordarse en ventanas estrechas.
+
 ## Uso rápido
 
 Desde el menú superior:
 
+- **Ver → Piano Roll (cascada)**: abre o cierra el panel del Piano Roll nativo.
 - **Herramientas → Etiquetas redondeadas** (toda la partitura en un solo paso, con Undo/Redo):
   - **Solfeo fijo (do, re, mi, fa, sol, la, si)**
   - **Notación inglesa (A, B, C, D, E, F, G)**

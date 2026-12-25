@@ -456,6 +456,46 @@ DockPage {
         },
 
         DockPanel {
+            id: pianoRollPanel
+
+            objectName: root.pageModel.pianoRollPanelName()
+            title: qsTrc("appshell", "Piano Roll (cascada)")
+
+            height: 320
+            minimumHeight: 160
+            maximumHeight: 2160
+            minimumWidth: 260
+            maximumWidth: 2560
+
+            groupName: root.horizontalPanelsGroup
+
+            //! NOTE: hidden by default
+            visible: false
+
+            floatable: true
+            closable: true
+            resizable: true
+
+            location: Location.Bottom
+
+            dropDestinations: [
+                { "dock": root.centralDock, "dropLocation": Location.Bottom, "dropDistance": 320 },
+                { "dock": root.centralDock, "dropLocation": Location.Top, "dropDistance": 320 },
+                { "dock": root.centralDock, "dropLocation": Location.Left, "dropDistance": root.verticalPanelDefaultWidth },
+                { "dock": root.centralDock, "dropLocation": Location.Right, "dropDistance": root.verticalPanelDefaultWidth },
+                root.panelTopDropDestination,
+                root.panelBottomDropDestination
+            ]
+
+            navigationSection: root.navigationPanelSec(pianoRollPanel.location)
+
+            PianoRollPanel {
+                navigationSection: pianoRollPanel.navigationSection
+                contentNavigationPanelOrderStart: pianoRollPanel.contentNavigationPanelOrderStart
+            }
+        },
+
+        DockPanel {
             id: timelinePanel
 
             objectName: root.pageModel.timelinePanelName()

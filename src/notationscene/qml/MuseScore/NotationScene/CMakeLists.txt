@@ -103,6 +103,9 @@ qt_add_qml_module(notationscene_qml
         pianokeyboard/pianokeyboardtypes.h
         pianokeyboard/pianokeyboardview.cpp
         pianokeyboard/pianokeyboardview.h
+        pianoroll/pianorolltypes.h
+        pianoroll/pianorollview.cpp
+        pianoroll/pianorollview.h
         playbackcursor.cpp
         playbackcursor.h
         searchpopupmodel.cpp
@@ -196,6 +199,7 @@ qt_add_qml_module(notationscene_qml
         percussionpanel/PercussionPanelToolBar.qml
         PercussionPanelPadSwapDialog.qml
         PianoKeyboardPanel.qml
+        PianoRollPanel.qml
         SelectionFilterPanel.qml
         SelectMeasuresCountDialog.qml
         styledialog/AccidentalsPage.qml
@@ -295,6 +299,7 @@ target_include_directories(notationscene_qml PRIVATE
     internal
     percussionpanel
     pianokeyboard
+    pianoroll
     selectionfilter
     styledialog
 )
@@ -306,3 +311,5 @@ target_link_libraries(notationscene_qml PRIVATE
 if(MUE_BUILD_NOTATIONSCENE_TESTS)
     add_subdirectory(tests)
 endif()
+
+set_source_files_properties(pianoroll/pianorollview.cpp PROPERTIES SKIP_UNITY_BUILD_INCLUSION ON)
